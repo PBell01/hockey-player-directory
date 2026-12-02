@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start'
 import { getAuthedServerClient } from '../lib/auth/require-session'
 import {
+  authorizeKind,
   authorizeResource,
   ResourceNotFoundError,
 } from './authorizeResource'
@@ -14,7 +15,7 @@ type ScoutingNoteUpdate = Database['public']['Tables']['scouting_events']['Updat
 
 function forbiddenIfUnauthorized(error: unknown): never {
   if (error instanceof ResourceNotFoundError) {
-    throw new Response('Forbidden', { status: 403 })
+    throw new Error('Forbidden')
   }
   throw error
 }
@@ -123,23 +124,32 @@ export const deleteScoutingNote = createServerFn({ method: 'POST' })
 export const listScoutingNotes = createServerFn({ method: 'GET' })
   .validator((noteId?: string) => noteId)
   .handler(async ({ data: noteId }): Promise<ScoutingNoteRow[]> => {
-    const authorizedNoteId = noteId ?? ''
-
     try {
-      await authorizeResource({ kind: 'scouting_note', id: authorizedNoteId })
+      if (noteId) {
+        await authorizeResource({ kind: 'scouting_note', id: noteId })
+      } else {
+        await authorizeKind('scouting_note')
+      }
     } catch (error) {
       forbiddenIfUnauthorized(error)
     }
 
     const supabase = getAuthedServerClient()
-    const { data, error } = await supabase
+    const query = supabase
       .from('scouting_events')
       .select('id, game_id, player_id, event_type, notes, period, clock_time, created_at')
-      .eq('id', authorizedNoteId)
-      .maybeSingle()
 
-    if (error) {
-      throw new Error(`Unable to load scouting event: ${error.message}`)
+    if (noteId) {
+      const { data, error } = await query.eq('id', noteId).maybeSingle()
+      if (error) {
+        throw new Error(`Unable to load scouting event: ${error.message}`)
+      }
+      return data ? [data] : []
     }
-    return data ? [data] : []
+
+    const { data, error } = await query
+    if (error) {
+      throw new Error(`Unable to load scouting events: ${error.message}`)
+    }
+    return data ?? []
   })

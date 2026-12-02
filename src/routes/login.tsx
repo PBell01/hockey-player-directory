@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import { signIn } from '../lib/auth/sign-in'
 import { signOut } from '../lib/auth/sign-out'
@@ -9,11 +9,16 @@ export const Route = createFileRoute('/login')({
 
 function LoginPage() {
   const navigate = Route.useNavigate()
+  const [isHydrated, setIsHydrated] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [errorMessage, setErrorMessage] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSigningOut, setIsSigningOut] = useState(false)
+
+  useEffect(() => {
+    setIsHydrated(true)
+  }, [])
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -60,6 +65,7 @@ function LoginPage() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             autoComplete="email"
+            disabled={!isHydrated}
             className="rounded-md border border-slate-200 px-3 py-2"
           />
         </label>
@@ -71,6 +77,7 @@ function LoginPage() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             autoComplete="current-password"
+            disabled={!isHydrated}
             className="rounded-md border border-slate-200 px-3 py-2"
           />
         </label>
@@ -83,7 +90,7 @@ function LoginPage() {
 
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={!isHydrated || isSubmitting}
           className="w-full rounded-md bg-sky-700 px-4 py-2 font-medium text-white disabled:opacity-50"
         >
           {isSubmitting ? 'Signing in...' : 'Sign in'}
@@ -93,7 +100,7 @@ function LoginPage() {
       <button
         type="button"
         onClick={handleSignOut}
-        disabled={isSigningOut}
+        disabled={!isHydrated || isSigningOut}
         className="mt-4 w-full rounded-md border border-slate-200 px-4 py-2 font-medium text-slate-700 disabled:opacity-50"
       >
         {isSigningOut ? 'Signing out...' : 'Sign out'}
