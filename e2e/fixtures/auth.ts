@@ -32,7 +32,9 @@ export async function loginAs(page: Page, role: StaffRole) {
   await page.getByLabel('Password').fill(password)
   await page.getByRole('button', { name: 'Sign in' }).click()
   // The nav shows Sign out once a session exists.
-  await expect(page.getByRole('button', { name: 'Sign out' }).first()).toBeVisible()
+  const nav = page.getByRole('navigation', { name: 'Main' })
+  await expect(nav.getByRole('button', { name: 'Sign out' })).toBeVisible()
+  await expect(page).not.toHaveURL(/\/login/)
 }
 
 type StaffFixtures = {
