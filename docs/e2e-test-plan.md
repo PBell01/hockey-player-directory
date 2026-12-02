@@ -71,10 +71,21 @@ Not in scope as actors: the outside data provider (it posts to an API route, not
 - **Data/setup:** Seed rows as above, and both `staff_profiles` roles in place.
 - **Known gap:** For the medical role the page's wording or error handling may differ from a plain empty message. Confirm what it actually shows before writing the assertion.
 
+### E2E-05 — Scouting staff review a specific scouting event
+- **Actor:** Scouting test user
+- **Goal:** Find a particular observation during game review using the event filters.
+- **Steps:**
+  1. Sign in as the scouting test user and open `/scouting/events`.
+  2. Choose a visible event's player and game, then filter by that event type.
+- **Pass signal:** The matching event remains visible with its event type, player, and game after the filters are applied.
+- **Fail signal:** The matching event disappears, an error is shown, or no events match the filters.
+- **Data/setup:** Load `supabase/dev-scouting-seed.sql`, which provides one Alex Mercer goal against Buffalo on Jan 15, and ensure the scouting test user can read the rows.
+- **Reset expectations:** This is a read-only filter workflow and changes no data.
+
 ## Out of scope (later)
 - Posting to `/api/events` and `/api/evaluations` (covered by the existing Vitest tests and a later API check).
 - Duplicate-delivery and idempotency behavior.
-- The older `/scouting/events`, `/scouting/players`, and `/scouting/aggregates` pages, and the `/players` pages.
+- The older `/scouting/players` and `/scouting/aggregates` pages, and the `/players` pages.
 - Password reset and invite flows.
 - Visual regression and the full mobile device matrix.
 - Production data and real staff accounts.
@@ -84,7 +95,7 @@ Not in scope as actors: the outside data provider (it posts to an API route, not
 | --- | --- | --- |
 | Staff sign-in and sign-out (workflow 1); broken auth at rink-side | E2E-01, E2E-02 | A coach locked out before warmups is the worst mid-season failure. |
 | Protected access by role (workflow 2) | E2E-03, E2E-04 | A wrong role reading sealed data, or an allowed role seeing nothing, is a privacy or usability failure. |
-| Core workflow: scouting events list (workflow 3) | E2E-04 | The main screen staff use on game night must show real rows. |
+| Core workflow: scouting events list and review (workflow 3) | E2E-04, E2E-05 | Staff must see allowed events and be able to narrow the list to a specific observation. |
 | Blank page after a deploy | E2E-01, E2E-03 | Each opens a page and asserts visible content, so a blank page fails them. |
 
 Event ingestion (workflow 4) is not covered here, because it is an API route and not a screen.
