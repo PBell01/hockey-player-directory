@@ -33,7 +33,7 @@ The role-matrix tests in `tests/access/least-privilege-roles.test.ts` skip when 
 2. Install the configured browser with `npx playwright install --with-deps chromium`.
 3. Run the Playwright suite with `npm run test:e2e`.
 
-`playwright.config.ts` starts the app using `npm run dev` and uses `http://localhost:3000` by default. Keep that `webServer` behavior for CI unless a later implementation intentionally switches to a production preview. The E2E suite must include `e2e/auth.spec.ts` (valid sign-in, rejected sign-in, signed-out access, and sign-out) and `e2e/staff-workflows.spec.ts` (filter and review a specific scouting event).
+`playwright.config.ts` starts the app using `npm run dev` and uses `http://localhost:3000` by default. Keep that `webServer` behavior for CI unless a later implementation intentionally switches to a production preview. The E2E suite must include `e2e/auth.spec.ts` (valid sign-in, rejected sign-in, signed-out access, role-appropriate access, and sign-out) and `e2e/staff-workflows.spec.ts` (filter and review a specific scouting event). The medical test account is needed by the role-appropriate E2E case as well as the role-matrix tests.
 
 Set `CI=true` in Actions so the existing Playwright configuration uses one worker and its configured retries. Upload `test-results/` on failure for screenshots and traces; retain artifacts for at least 7 days. The current reporter is `list`, so do not claim an HTML report unless the config is separately changed.
 

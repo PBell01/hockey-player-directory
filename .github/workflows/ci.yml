@@ -20,10 +20,10 @@ jobs:
       VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       TEST_ASSISTANT_SCOUT_EMAIL: ${{ secrets.TEST_ASSISTANT_SCOUT_EMAIL }}
       TEST_ASSISTANT_SCOUT_PASSWORD: ${{ secrets.TEST_ASSISTANT_SCOUT_PASSWORD }}
-      TEST_VIDEO_ANALYST_EMAIL: ${{ secrets.TEST_VIDEO_ANALYST_EMAIL }}
-      TEST_VIDEO_ANALYST_PASSWORD: ${{ secrets.TEST_VIDEO_ANALYST_PASSWORD }}
       TEST_MEDICAL_EMAIL: ${{ secrets.TEST_MEDICAL_EMAIL }}
       TEST_MEDICAL_PASSWORD: ${{ secrets.TEST_MEDICAL_PASSWORD }}
+      TEST_VIDEO_ANALYST_EMAIL: ${{ secrets.TEST_VIDEO_ANALYST_EMAIL }}
+      TEST_VIDEO_ANALYST_PASSWORD: ${{ secrets.TEST_VIDEO_ANALYST_PASSWORD }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -45,10 +45,10 @@ jobs:
             VITE_SUPABASE_ANON_KEY
             TEST_ASSISTANT_SCOUT_EMAIL
             TEST_ASSISTANT_SCOUT_PASSWORD
-            TEST_VIDEO_ANALYST_EMAIL
-            TEST_VIDEO_ANALYST_PASSWORD
             TEST_MEDICAL_EMAIL
             TEST_MEDICAL_PASSWORD
+            TEST_VIDEO_ANALYST_EMAIL
+            TEST_VIDEO_ANALYST_PASSWORD
           )
           missing=()
           for name in "${required_vars[@]}"; do
@@ -81,6 +81,8 @@ jobs:
       VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       TEST_ASSISTANT_SCOUT_EMAIL: ${{ secrets.TEST_ASSISTANT_SCOUT_EMAIL }}
       TEST_ASSISTANT_SCOUT_PASSWORD: ${{ secrets.TEST_ASSISTANT_SCOUT_PASSWORD }}
+      TEST_MEDICAL_EMAIL: ${{ secrets.TEST_MEDICAL_EMAIL }}
+      TEST_MEDICAL_PASSWORD: ${{ secrets.TEST_MEDICAL_PASSWORD }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -102,6 +104,8 @@ jobs:
             VITE_SUPABASE_ANON_KEY
             TEST_ASSISTANT_SCOUT_EMAIL
             TEST_ASSISTANT_SCOUT_PASSWORD
+            TEST_MEDICAL_EMAIL
+            TEST_MEDICAL_PASSWORD
           )
           missing=()
           for name in "${required_vars[@]}"; do

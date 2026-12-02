@@ -41,14 +41,26 @@ test.describe('Staff authentication', () => {
     await expect(page.getByRole('heading', { name: 'Scouting events' })).toHaveCount(0)
   })
 
-  test('authenticated scout opens /scouting through the shared fixture', async ({
+  test('E2E-04 scouting role sees available events', async ({
     scoutPage,
   }) => {
     await scoutPage.goto('/scouting')
 
     await expect(scoutPage.getByRole('heading', { name: 'Scouting events' })).toBeVisible()
+    await expect(scoutPage.getByRole('listitem').first()).toBeVisible()
     await expect(
       scoutPage.getByText('Please sign in to view scouting events.'),
+    ).toHaveCount(0)
+  })
+
+  test('E2E-04 medical role sees no scouting event details', async ({
+    medicalPage,
+  }) => {
+    await medicalPage.goto('/scouting')
+
+    await expect(medicalPage.getByRole('listitem')).toHaveCount(0)
+    await expect(
+      medicalPage.getByText(/Alex Mercer|Buffalo Sabres|Goal/),
     ).toHaveCount(0)
   })
 
