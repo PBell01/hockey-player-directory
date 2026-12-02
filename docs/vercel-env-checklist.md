@@ -5,6 +5,7 @@ Hockey Staff Ops uses the existing Vercel Hobby project documented in [vercel-ho
 ## Deployment and quality gate
 
 - The existing project is connected to this GitHub repository; Production deploys from `main` and uses the existing stable URL recorded in `vercel-hobby-setup.md`.
+- Root `vercel.json` uses `npm ci` and `npm run build`, matching the checked-in lockfile and `package.json` build script. It intentionally has no `outputDirectory`: TanStack Start server functions are built by the Nitro Vercel preset in `vite.config.ts`, not exported as a static `dist` site. Existing security headers remain configured there.
 - Vercel hosts the app. GitHub Actions CI in `.github/workflows/ci.yml` remains the quality gate: require its `unit` and `e2e` checks through `main` branch protection before merging. A green Vercel build or deployment does not replace passing CI.
 - Confirm the existing project settings in the Vercel dashboard. Dashboard values and deployment behavior are marked **Pending verification** below because they cannot be inspected or changed from this repository.
 - Preview deployments must use a non-production Supabase project where available. Do not copy production service credentials into Preview by default.
